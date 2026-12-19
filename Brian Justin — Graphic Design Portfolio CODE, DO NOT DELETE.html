@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brian Justin — Graphic Designer</title>
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Brian Justin — Graphic Design Portfolio" />
+  <meta property="og:description" content="Branding, Print, and Video design by Brian Justin based in Nairobi, Kenya." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Main body font (Google Sans Flex / Inter) + 10 chunky ransom-note fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bangers&family=Black+Ops+One&family=Bungee&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@600;700&family=Righteous&family=Rubik+Mono+One&family=Space+Grotesk:wght@700&family=Syne:wght@800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================================
+       BASE & APPLE.COM-INSPIRED DESIGN TOKENS
+       ===================================================================== */
+    :root {
+      --bg-white: #ffffff;
+      --bg-soft: #f5f5f7;
+      --bg-subtle: #e8e8ed;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --border-hairline: rgba(0, 0, 0, 0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       FROSTED GLASS (ONLY on Top Nav, Project Modal, and Admin Drawer)
+       ===================================================================== */
+    .frosted-glass {
+      background-color: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      backdrop-filter: blur(18px) saturate(180%);
+    }
+
+    @supports not ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+      .frosted-glass {
+        background-color: rgba(255, 255, 255, 0.94);
+      }
+    }
+
+    /* =====================================================================
+       RANSOM-NOTE NAME HEADER ("Brian Justin")
+       Fixed width/height per tile so the header NEVER shifts when fonts swap
+       ===================================================================== */
+    .ransom-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .ransom-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 28px;
+      font-size: 15px;
+      line-height: 1;
+      border-radius: 3px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+      transition: none; /* Strictly instant swap, zero fading/sliding */
+    }
+
+    @media (min-width: 640px) {
+      .ransom-tile {
+        width: 28px;
+        height: 32px;
+        font-size: 17px;
+      }
+    }
+
+    .ransom-space {
+      display: inline-block;
+      width: 8px;
+      flex-shrink: 0;
+    }
+
+    .tile-white {
+      background-color: #ffffff;
+      color: #1d1d1f;
+      border: 1px solid #d2d2d7;
+    }
+    .tile-cream {
+      background-color: #faf6ee;
+      color: #1d1d1f;
+      border: 1px solid #e2d9c8;
+    }
+    .tile-grey {
+      background-color: #e8e8ed;
+      color: #1d1d1f;
+      border: 1px solid #d2d2d7;
+    }
+    .tile-black {
+      background-color: #1d1d1f;
+      color: #ffffff;
+      border: 1px solid #1d1d1f;
+    }
+
+    /* =====================================================================
+       RESPONSIVE CSS MULTI-COLUMN MASONRY GRID
+       Natural aspect ratios preserved — zero cropping, zero black bars
+       ===================================================================== */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+        column-gap: 28px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 3;
+        column-gap: 32px;
+      }
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      margin-bottom: 36px;
+      display: inline-block;
+      width: 100%;
+    }
+
+    /* =====================================================================
+       HALFTONE HOVER (DESKTOP ONLY) vs FULL COLOR (MOBILE / TOUCH)
+       ===================================================================== */
+    .media-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .media-frame img,
+    .media-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Halftone dot overlay element */
+    .halftone-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background-image: radial-gradient(rgba(29, 29, 31, 0.36) 1.1px, transparent 1.1px);
+      background-size: 4px 4px;
+      mix-blend-mode: multiply;
+    }
+
+    /* Only devices with a true hover pointer (laptops/desktops) get greyscale + halftone */
+    @media (hover: hover) and (pointer: fine) {
+      .media-frame .media-content {
+        filter: grayscale(100%) contrast(1.06);
+        transition: filter 0.18s linear;
+      }
+      .halftone-overlay {
+        opacity: 0.72;
+        transition: opacity 0.18s linear;
+      }
+      .project-card:hover .media-frame .media-content {
+        filter: grayscale(0%) contrast(1);
+      }
+      .project-card:hover .halftone-overlay {
+        opacity: 0;
+      }
+    }
+
+    /* Reduced motion preference safety */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1D1D1F] selection:bg-[#1D1D1F] selection:text-white">
+
+  <!-- =====================================================================
+       1. FIXED TOP NAVIGATION BAR (Frosted Glass)
+       ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 frosted-glass border-b border-black/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Fixed Ransom-Note Logo: "Brian Justin" -->
+      <a href="#top" aria-label="Brian Justin Home" class="ransom-wrapper" id="ransom-logo">
+        <!-- Populated by JS so each letter gets a fixed-size tile and 30s font swap -->
+      </a>
+
+      <!-- Minimal Anchor Links & Admin Button -->
+      <nav class="flex items-center gap-3 sm:gap-7 text-xs sm:text-sm font-medium text-[#1D1D1F]">
+        <a href="#work" class="hover:text-[#6E6E73] py-2">Work</a>
+        <a href="#about" class="hover:text-[#6E6E73] py-2 hidden sm:inline">About</a>
+        <a href="#contact" class="hover:text-[#6E6E73] py-2">Contact</a>
+        <button
+          id="open-admin-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-black/10 text-xs font-medium text-[#1D1D1F] cursor-pointer"
+        >
+          Admin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. ABOUT ME HERO SECTION
+       ===================================================================== -->
+  <main id="top" class="pt-28 sm:pt-36">
+    <section id="about" class="max-w-4xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
+      <p class="text-xs sm:text-sm uppercase tracking-[0.14em] text-[#6E6E73] font-medium mb-4" id="site-what-i-do">
+        Branding · Print · Video
+      </p>
+
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.12] text-[#1D1D1F] mb-6">
+        Clean visual systems built to print sharp and move well.
+      </h1>
+
+      <p id="site-bio" class="text-base sm:text-lg text-[#6E6E73] leading-relaxed max-w-2xl mb-8 font-normal">
+        I’m Brian Justin, a graphic designer in Nairobi crafting identity systems, print collateral, and motion pieces for ambitious local brands. I draw inspiration from Swiss typography, tactile paper stocks, and everyday urban culture—stripping away clutter so the message speaks clearly at a glance.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 mb-8">
+        <a
+          id="hero-wa-link"
+          href="https://wa.me/254712345678"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#1D1D1F] text-white text-sm font-medium hover:bg-black"
+        >
+          <!-- WhatsApp Monochrome Icon -->
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          Chat on WhatsApp
+        </a>
+        <a
+          href="#work"
+          class="inline-flex items-center px-5 py-3 rounded-full bg-[#F5F5F7] text-[#1D1D1F] text-sm font-medium border border-black/10 hover:bg-[#E8E8ED]"
+        >
+          View selected work
+        </a>
+      </div>
+
+      <p id="site-clients" class="text-xs sm:text-sm text-[#6E6E73] border-t border-black/10 pt-5">
+        Worked with Pamoja Technical Training College · Yetu Sacco · Zuri Health
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         3. PORTFOLIO WORK SECTION (Filter Tabs + Masonry Grid)
+         ===================================================================== -->
+    <section id="work" class="bg-[#F5F5F7] border-y border-black/5 py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Header & Filter Tabs -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-14">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">Selected Work</h2>
+            <p class="text-sm text-[#6E6E73] mt-1">
+              <span class="hidden md:inline">Hover any piece to reveal full color.</span>
+              <span class="md:hidden">Displayed in full color at natural aspect ratios.</span>
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+            <button type="button" data-filter="All" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#1D1D1F] text-white cursor-pointer">All</button>
+            <button type="button" data-filter="Print" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] border border-black/10 hover:bg-[#E8E8ED] cursor-pointer">Print</button>
+            <button type="button" data-filter="Branding" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] border border-black/10 hover:bg-[#E8E8ED] cursor-pointer">Branding</button>
+            <button type="button" data-filter="Video" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] border border-black/10 hover:bg-[#E8E8ED] cursor-pointer">Video</button>
+          </div>
+        </div>
+
+        <!-- Masonry Container -->
+        <div id="masonry-grid" class="masonry-grid">
+          <!-- Populated dynamically from state / localStorage -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. CONTACT & SOCIALS FOOTER
+         ===================================================================== -->
+    <footer id="contact" class="bg-white py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start pb-14 border-b border-black/10">
+          <div>
+            <p class="text-xs uppercase tracking-[0.14em] text-[#6E6E73] font-medium mb-3">Get in touch</p>
+            <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] mb-4">
+              Let’s make something sharp together.
+            </h2>
+            <p class="text-sm sm:text-base text-[#6E6E73] max-w-md mb-8">
+              Available for print runs, brand identities, 2027 calendars, packaging, and short-form motion graphics.
+            </p>
+            <a
+              id="footer-wa-link"
+              href="https://wa.me/254712345678"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#1D1D1F] text-white text-sm font-medium hover:bg-black"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              Chat on WhatsApp
+            </a>
+          </div>
+
+          <div class="flex flex-col md:items-end justify-between gap-8 text-sm">
+            <div class="md:text-right space-y-2">
+              <p class="text-[#6E6E73]">Email</p>
+              <a id="site-email" href="mailto:hello@brianjustin.design" class="text-base font-medium text-[#1D1D1F] hover:underline">
+                hello@brianjustin.design
+              </a>
+              <p id="site-location" class="text-[#6E6E73] pt-3">Nairobi, Kenya</p>
+            </div>
+
+            <!-- Monochrome Social Icons -->
+            <div class="flex items-center gap-4">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F]">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069ZM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+              </a>
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="p-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F]">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
+              </a>
+              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="p-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F]">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F]">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6E6E73]">
+          <p>© <span id="current-year"></span> Brian Justin. All rights reserved.</p>
+          <p>Portfolio built for crisp display on mobile and desktop.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       5. FROSTED-GLASS PROJECT DETAIL MODAL (Multi-File Projects)
+       ===================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden overflow-y-auto frosted-glass">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-10 min-h-screen">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-4 pb-6 border-b border-black/10 mb-8 sticky top-0 pt-2 bg-white/60 backdrop-blur-md z-10">
+        <button
+          id="close-project-modal"
+          type="button"
+          class="inline-flex items-center gap-2 text-sm font-medium text-[#1D1D1F] hover:text-[#6E6E73] py-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Back to work
+        </button>
+
+        <span id="modal-category-badge" class="px-3 py-1 rounded-full bg-[#F5F5F7] border border-black/10 text-xs font-medium text-[#1D1D1F]">
+          Branding
+        </span>
+      </div>
+
+      <!-- Project Info -->
+      <div class="max-w-2xl mb-10">
+        <h2 id="modal-title" class="text-2xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] mb-3"></h2>
+        <p id="modal-brief" class="text-base text-[#6E6E73] leading-relaxed mb-6"></p>
+        <a
+          id="modal-wa-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white text-sm font-medium hover:bg-black"
+        >
+          Inquire about similar work
+        </a>
+      </div>
+
+      <!-- Full Uncropped Media Gallery -->
+      <div id="modal-media-list" class="space-y-8 pb-16">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. FROSTED-GLASS ADMIN LOGIN & DASHBOARD MODAL
+       ===================================================================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto frosted-glass">
+    <div class="max-w-3xl mx-auto px-4 sm:px-8 py-8 sm:py-12 min-h-screen">
+      <!-- Header -->
+      <div class="flex items-center justify-between pb-5 border-b border-black/10 mb-8">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-semibold text-[#1D1D1F]">Admin Console</h2>
+          <p class="text-xs text-[#6E6E73]">Changes save automatically to your browser.</p>
+        </div>
+        <button
+          id="close-admin-btn"
+          type="button"
+          class="px-4 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-black/10 text-xs font-medium text-[#1D1D1F] cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+
+      <!-- LOGIN VIEW -->
+      <div id="admin-login-view" class="max-w-sm mx-auto bg-white border border-black/10 rounded-2xl p-6 sm:p-8 shadow-sm mt-8">
+        <h3 class="text-lg font-semibold mb-1">Sign in</h3>
+        <p class="text-xs text-[#6E6E73] mb-6">
+          Demo credentials: <span class="font-mono text-[#1D1D1F]">admin</span> / <span class="font-mono text-[#1D1D1F]">brian2026</span>
+        </p>
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-[#1D1D1F] mb-1.5" for="login-user">Username</label>
+            <input id="login-user" type="text" required placeholder="admin" class="w-full px-3.5 py-2.5 rounded-xl border border-black/15 text-sm focus:outline-none focus:border-[#1D1D1F]" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#1D1D1F] mb-1.5" for="login-pass">Password / PIN</label>
+            <input id="login-pass" type="password" required placeholder="brian2026" class="w-full px-3.5 py-2.5 rounded-xl border border-black/15 text-sm focus:outline-none focus:border-[#1D1D1F]" />
+          </div>
+          <p id="login-error" class="text-xs text-red-600 hidden">Incorrect username or password.</p>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#1D1D1F] text-white text-sm font-medium hover:bg-black cursor-pointer">
+            Log in
+          </button>
+        </form>
+      </div>
+
+      <!-- DASHBOARD VIEW (Hidden until logged in) -->
+      <div id="admin-dashboard-view" class="hidden">
+        <!-- Tabs -->
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-8">
+          <div class="inline-flex p-1 rounded-full bg-[#E8E8ED]">
+            <button type="button" data-admin-tab="projects" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] shadow-sm cursor-pointer">
+              Manage Projects
+            </button>
+            <button type="button" data-admin-tab="settings" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#6E6E73] cursor-pointer">
+              Site Settings
+            </button>
+          </div>
+          <button id="admin-logout-btn" type="button" class="text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer">
+            Log out
+          </button>
+        </div>
+
+        <!-- TAB A: MANAGE PROJECTS / UPLOAD -->
+        <div id="admin-tab-projects" class="space-y-8">
+          <form id="new-project-form" class="bg-white border border-black/10 rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="text-base font-semibold">Upload New Project</h3>
+            <p class="text-xs text-[#6E6E73]">
+              Upload <strong>1 file</strong> for a clean single piece (no button), or <strong>2+ files</strong> to automatically enable the "View project" button.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1">Project Title *</label>
+                <input id="proj-title" type="text" required placeholder="e.g., 2027 Desk Calendar" class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Category *</label>
+                <select id="proj-category" class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm bg-white">
+                  <option value="Print">Print</option>
+                  <option value="Branding">Branding</option>
+                  <option value="Video">Video</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium mb-1">Brief (optional, 1–2 lines)</label>
+              <textarea id="proj-brief" rows="2" placeholder="Short description shown underneath the piece..." class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium mb-1">Per-Project WhatsApp Message (optional)</label>
+              <input id="proj-wa" type="text" placeholder="Leave blank to use default message" class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium mb-1">Files (Images or MP4/WebM Videos) *</label>
+              <input id="proj-files" type="file" multiple accept="image/*,video/mp4,video/webm" required class="w-full text-xs text-[#6E6E73] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-[#F5F5F7] file:text-[#1D1D1F] hover:file:bg-[#E8E8ED]" />
+            </div>
+
+            <p id="upload-status" class="text-xs text-[#1D1D1F] hidden"></p>
+
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white text-sm font-medium hover:bg-black cursor-pointer">
+              Add to Portfolio
+            </button>
+          </form>
+
+          <!-- Existing Projects List -->
+          <div class="bg-white border border-black/10 rounded-2xl p-5 sm:p-6">
+            <h3 class="text-base font-semibold mb-4">Existing Projects</h3>
+            <div id="admin-projects-list" class="divide-y divide-black/10">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: SITE SETTINGS -->
+        <div id="admin-tab-settings" class="hidden">
+          <form id="settings-form" class="bg-white border border-black/10 rounded-2xl p-5 sm:p-6 space-y-5">
+            <h3 class="text-base font-semibold">WhatsApp Click-to-Chat Settings</h3>
+
+            <div>
+              <label class="block text-xs font-medium mb-1">WhatsApp Number (international format, no + or spaces)</label>
+              <input id="set-wa-number" type="text" placeholder="254712345678" class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm font-mono" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium mb-1">Default Pre-filled WhatsApp Message</label>
+              <textarea id="set-wa-msg" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm"></textarea>
+              <!-- LIVE PREVIEW BOX -->
+              <div class="mt-3 p-3.5 rounded-xl bg-[#F5F5F7] border border-black/10 space-y-1.5">
+                <p class="text-[11px] uppercase tracking-wider text-[#6E6E73] font-medium">Live WhatsApp Preview</p>
+                <p id="wa-preview-text" class="text-sm text-[#1D1D1F] italic"></p>
+                <p id="wa-preview-url" class="text-[11px] text-[#6E6E73] font-mono break-all"></p>
+              </div>
+            </div>
+
+            <hr class="border-black/10" />
+
+            <h3 class="text-base font-semibold">Profile & Contact Info</h3>
+
+            <div>
+              <label class="block text-xs font-medium mb-1">"What I do" Row</label>
+              <input id="set-what-i-do" type="text" class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium mb-1">About Me Bio</label>
+              <textarea id="set-bio" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium mb-1">Client Line</label>
+              <input id="set-clients" type="text" class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1">Email</label>
+                <input id="set-email" type="email" class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Location / Town</label>
+                <input id="set-location" type="text" class="w-full px-3.5 py-2 rounded-xl border border-black/15 text-sm" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 pt-2">
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-[#1D1D1F] text-white text-sm font-medium hover:bg-black cursor-pointer">
+                Save Settings
+              </button>
+              <span id="settings-saved-msg" class="text-xs text-green-700 font-medium hidden">Saved! Page updated.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT
+       ===================================================================== -->
+  <script>
+    /* -------------------------------------------------------------------
+       1. RANSOM-NOTE HEADER ("Brian Justin") — 30-SECOND INSTANT FONT SWAP
+       ------------------------------------------------------------------- */
+    const RANSOM_FONTS = [
+      "'Anton', sans-serif",
+      "'Archivo Black', sans-serif",
+      "'Bangers', cursive",
+      "'Black Ops One', cursive",
+      "'Bungee', cursive",
+      "'Oswald', sans-serif",
+      "'Righteous', cursive",
+      "'Rubik Mono One', sans-serif",
+      "'Space Grotesk', sans-serif",
+      "'Syne', sans-serif"
+    ];
+    const TILE_CLASSES = ["tile-white", "tile-cream", "tile-grey", "tile-black"];
+    const NAME_TEXT = "Brian Justin";
+
+    function buildRansomLogo() {
+      const container = document.getElementById("ransom-logo");
+      container.innerHTML = "";
+      [...NAME_TEXT].forEach((char, idx) => {
+        if (char === " ") {
+          const spacer = document.createElement("span");
+          spacer.className = "ransom-space";
+          container.appendChild(spacer);
+          return;
+        }
+        const tile = document.createElement("span");
+        const styleClass = TILE_CLASSES[idx % TILE_CLASSES.length];
+        const tilt = [-4, 3, -2, 4, -3, 2, -4, 3, -1, 4, -2][idx % 11];
+        tile.className = `ransom-tile ${styleClass}`;
+        tile.textContent = char;
+        tile.style.transform = `rotate(${tilt}deg)`;
+        tile.style.fontFamily = RANSOM_FONTS[idx % RANSOM_FONTS.length];
+        container.appendChild(tile);
+      });
+    }
+
+    function swapRansomFonts() {
+      const tiles = document.querySelectorAll("#ransom-logo .ransom-tile");
+      tiles.forEach((tile) => {
+        const nextFont = RANSOM_FONTS[Math.floor(Math.random() * RANSOM_FONTS.length)];
+        tile.style.fontFamily = nextFont;
+      });
+    }
+
+    buildRansomLogo();
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReducedMotion) {
+      setInterval(swapRansomFonts, 30000);
+    }
+
+    /* -------------------------------------------------------------------
+       2. SVG ARTWORK GENERATOR FOR DEFAULT PLACEHOLDER PORTFOLIO ITEMS
+       Distinct natural aspect ratios so masonry & halftone hover shine
+       ------------------------------------------------------------------- */
+    function makeSvgDataUrl(width, height, svgBody) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${svgBody}</svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_SETTINGS = {
+      waNumber: "254712345678",
+      waMessage: "Hey Brian, I saw your portfolio and I'd like to talk about a design project.",
+      whatIDo: "Branding · Print · Video",
+      bio: "I’m Brian Justin, a graphic designer in Nairobi crafting identity systems, print collateral, and motion pieces for ambitious local brands. I draw inspiration from Swiss typography, tactile paper stocks, and everyday urban culture—stripping away clutter so the message speaks clearly at a glance.",
+      clients: "Worked with Pamoja Technical Training College · Yetu Sacco · Zuri Health",
+      email: "hello@brianjustin.design",
+      location: "Nairobi, Kenya"
+    };
+
+    const DEFAULT_PROJECTS = [
+      {
+        id: "proj-1",
+        title: "2027 Desk & Wall Calendar",
+        category: "Branding",
+        brief: "Modular corporate calendar system with clean grid hierarchy and custom monthly color accents.",
+        waMessage: "Hey Brian, I'm interested in a 2027 calendar design for my business.",
+        pinned: true,
+        files: [
+          {
+            type: "image",
+            name: "Calendar Cover",
+            src: makeSvgDataUrl(600, 820, `
+              <rect width="600" height="820" fill="#1D1D1F"/>
+              <rect x="40" y="40" width="520" height="740" fill="#FAF6EE"/>
+              <circle cx="300" cy="340" r="150" fill="#E85D04"/>
+              <text x="64" y="135" font-family="Arial, sans-serif" font-weight="800" font-size="78" fill="#1D1D1F">2027</text>
+              <text x="64" y="178" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#6E6E73">ANNUAL EDITION</text>
+              <text x="64" y="640" font-family="Arial, sans-serif" font-weight="700" font-size="38" fill="#1D1D1F">CALENDAR</text>
+              <text x="64" y="685" font-family="Arial, sans-serif" font-size="20" fill="#6E6E73">Nairobi Studio Series · Printed on 300gsm Matte</text>
+              <rect x="64" y="720" width="120" height="6" fill="#E85D04"/>
+            `)
+          },
+          {
+            type: "image",
+            name: "Monthly Spread",
+            src: makeSvgDataUrl(840, 560, `
+              <rect width="840" height="560" fill="#F5F5F7"/>
+              <rect x="40" y="40" width="760" height="480" fill="#FFFFFF" stroke="#E8E8ED" stroke-width="2"/>
+              <rect x="40" y="40" width="260" height="480" fill="#E85D04"/>
+              <text x="72" y="120" font-family="Arial, sans-serif" font-weight="800" font-size="44" fill="#FFFFFF">JAN</text>
+              <text x="72" y="155" font-family="Arial, sans-serif" font-size="18" fill="#FFE5D4">2027</text>
+              <text x="340" y="110" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#1D1D1F">M   T   W   T   F   S   S</text>
+              <text x="340" y="170" font-family="Arial, sans-serif" font-size="20" fill="#6E6E73">01  02  03  04  05  06  07</text>
+              <text x="340" y="230" font-family="Arial, sans-serif" font-size="20" fill="#6E6E73">08  09  10  11  12  13  14</text>
+              <text x="340" y="290" font-family="Arial, sans-serif" font-size="20" fill="#6E6E73">15  16  17  18  19  20  21</text>
+              <text x="340" y="350" font-family="Arial, sans-serif" font-size="20" fill="#6E6E73">22  23  24  25  26  27  28</text>
+            `)
+          }
+        ]
+      },
+      {
+        id: "proj-2",
+        title: "Pamoja Expo Event Poster",
+        category: "Print",
+        brief: "Bold A2 poster designed for campus wayfinding and high contrast readability from across the hall.",
+        waMessage: "",
+        pinned: false,
+        files: [
+          {
+            type: "image",
+            name: "Expo Poster",
+            src: makeSvgDataUrl(600, 900, `
+              <rect width="600" height="900" fill="#0B3D91"/>
+              <rect x="44" y="44" width="512" height="22" fill="#FFD166"/>
+              <text x="44" y="160" font-family="Arial, sans-serif" font-weight="900" font-size="68" fill="#FFFFFF">PAMOJA</text>
+              <text x="44" y="228" font-family="Arial, sans-serif" font-weight="900" font-size="68" fill="#FFD166">EXPO ’26</text>
+              <circle cx="430" cy="520" r="130" fill="#EF476F"/>
+              <circle cx="210" cy="560" r="95" fill="#06D6A0"/>
+              <text x="44" y="790" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#FFFFFF">15 OCTOBER · MAIN HALL</text>
+              <text x="44" y="830" font-family="Arial, sans-serif" font-size="18" fill="#D8E2FF">Design · Tech · Innovation</text>
+            `)
+          }
+        ]
+      },
+      {
+        id: "proj-3",
+        title: "Sawa Cold Brew Bottle Label",
+        category: "Branding",
+        brief: "Minimal wraparound label suite and secondary stationery for a small-batch Kenyan coffee brand.",
+        waMessage: "Hey Brian, I'd love to discuss bottle/packaging design like the Sawa Cold Brew project.",
+        pinned: false,
+        files: [
+          {
+            type: "image",
+            name: "Bottle Label Square",
+            src: makeSvgDataUrl(700, 700, `
+              <rect width="700" height="700" fill="#2A4D3E"/>
+              <rect x="90" y="90" width="520" height="520" rx="260" fill="#FAF6EE"/>
+              <text x="350" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="88" fill="#2A4D3E">SAWA</text>
+              <text x="350" y="370" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="6" font-size="22" fill="#D97706">COLD BREW</text>
+              <line x1="250" y1="400" x2="450" y2="400" stroke="#2A4D3E" stroke-width="3"/>
+              <text x="350" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#6E6E73">Single Origin · 330ml</text>
+            `)
+          },
+          {
+            type: "image",
+            name: "Sleeve Mockup",
+            src: makeSvgDataUrl(800, 500, `
+              <rect width="800" height="500" fill="#FAF6EE"/>
+              <rect x="60" y="80" width="680" height="340" fill="#2A4D3E"/>
+              <text x="400" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="54" fill="#FAF6EE">SMALL BATCH</text>
+              <text x="400" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" letter-spacing="4" fill="#FBBF24">ROASTED IN NAIROBI</text>
+            `)
+          }
+        ]
+      },
+      {
+        id: "proj-4",
+        title: "HomePro Catalogue Banner",
+        category: "Print",
+        brief: "Wide-format header banner and print catalogue opener crafted for seasonal retail promos.",
+        waMessage: "",
+        pinned: false,
+        files: [
+          {
+            type: "image",
+            name: "Wide Banner",
+            src: makeSvgDataUrl(960, 420, `
+              <rect width="960" height="420" fill="#1D1D1F"/>
+              <rect x="620" y="0" width="340" height="420" fill="#D90429"/>
+              <text x="64" y="160" font-family="Arial, sans-serif" font-weight="900" font-size="64" fill="#FFFFFF">HOMEPRO</text>
+              <text x="64" y="220" font-family="Arial, sans-serif" font-size="24" fill="#E8E8ED">2026 Product Catalogue & Lookbook</text>
+              <rect x="64" y="268" width="180" height="44" rx="22" fill="#D90429"/>
+              <text x="154" y="297" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">PRINT EDITION</text>
+              <circle cx="790" cy="210" r="95" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+            `)
+          }
+        ]
+      },
+      {
+        id: "proj-5",
+        title: "Kinetic Type Reel — 9:16",
+        category: "Video",
+        brief: "Vertical social motion piece built for TikTok & Reels with bold rhythmic transitions.",
+        waMessage: "Hey Brian, I need a short vertical motion video for my brand.",
+        pinned: false,
+        files: [
+          {
+            type: "image",
+            name: "Motion Frame Vertical",
+            src: makeSvgDataUrl(540, 960, `
+              <rect width="540" height="960" fill="#111111"/>
+              <rect x="40" y="100" width="460" height="12" fill="#00F5D4"/>
+              <text x="40" y="260" font-family="Arial, sans-serif" font-weight="900" font-size="78" fill="#FFFFFF">MAKE</text>
+              <text x="40" y="345" font-family="Arial, sans-serif" font-weight="900" font-size="78" fill="#00F5D4">IT</text>
+              <text x="40" y="430" font-family="Arial, sans-serif" font-weight="900" font-size="78" fill="#FEE440">MOVE.</text>
+              <polygon points="270,560 360,620 270,680" fill="#FFFFFF"/>
+              <circle cx="296" cy="620" r="96" fill="none" stroke="#00F5D4" stroke-width="4"/>
+              <text x="270" y="840" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="4" font-size="18" fill="#9CA3AF">9:16 MOTION REEL</text>
+            `)
+          },
+          {
+            type: "image",
+            name: "End Card Frame",
+            src: makeSvgDataUrl(540, 960, `
+              <rect width="540" height="960" fill="#00F5D4"/>
+              <text x="270" y="460" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="52" fill="#111111">BRIAN</text>
+              <text x="270" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="52" fill="#111111">JUSTIN</text>
+            `)
+          }
+        ]
+      },
+      {
+        id: "proj-6",
+        title: "Yetu Sacco Brand Diary & Pens",
+        category: "Branding",
+        brief: "Executive hardbound A5 diary, receipt books, and debossed stationery suite for member gifting.",
+        waMessage: "",
+        pinned: false,
+        files: [
+          {
+            type: "image",
+            name: "Stationery Flatlay",
+            src: makeSvgDataUrl(720, 520, `
+              <rect width="720" height="520" fill="#E8E8ED"/>
+              <rect x="80" y="70" width="280" height="380" rx="12" fill="#1B4332"/>
+              <rect x="80" y="70" width="22" height="380" fill="#081C15"/>
+              <text x="225" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#D8F3DC">YETU 2026</text>
+              <rect x="420" y="90" width="220" height="300" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+              <line x1="450" y1="150" x2="610" y2="150" stroke="#1B4332" stroke-width="6"/>
+              <line x1="450" y1="190" x2="580" y2="190" stroke="#9CA3AF" stroke-width="4"/>
+              <line x1="450" y1="220" x2="600" y2="220" stroke="#9CA3AF" stroke-width="4"/>
+              <rect x="420" y="420" width="220" height="22" rx="11" fill="#1D1D1F"/>
+              <rect x="420" y="420" width="38" height="22" rx="11" fill="#52B788"/>
+            `)
+          }
+        ]
+      },
+      {
+        id: "proj-7",
+        title: "Modern Nairobi Book Cover",
+        category: "Print",
+        brief: "Editorial paperback cover balancing bold geometric illustration with restrained serif accents.",
+        waMessage: "",
+        pinned: false,
+        files: [
+          {
+            type: "image",
+            name: "Book Cover",
+            src: makeSvgDataUrl(600, 880, `
+              <rect width="600" height="880" fill="#F4A261"/>
+              <rect x="0" y="440" width="600" height="440" fill="#264653"/>
+              <circle cx="300" cy="440" r="140" fill="#E76F51"/>
+              <text x="54" y="130" font-family="Arial, sans-serif" font-weight="900" font-size="60" fill="#264653">URBAN</text>
+              <text x="54" y="195" font-family="Arial, sans-serif" font-weight="900" font-size="60" fill="#FFFFFF">FORMS</text>
+              <text x="54" y="760" font-family="Arial, sans-serif" font-size="22" letter-spacing="2" fill="#F4A261">ESSAYS ON EAST AFRICAN</text>
+              <text x="54" y="795" font-family="Arial, sans-serif" font-size="22" letter-spacing="2" fill="#F4A261">ARCHITECTURE & PRINT</text>
+            `)
+          }
+        ]
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+       3. STATE & LOCALSTORAGE PERSISTENCE
+       ------------------------------------------------------------------- */
+    const STORAGE_KEY_PROJECTS = "bj_portfolio_projects_v1";
+    const STORAGE_KEY_SETTINGS = "bj_portfolio_settings_v1";
+
+    let settings = loadSettings();
+    let projects = loadProjects();
+    let activeFilter = "All";
+    let isLoggedIn = false;
+
+    function loadSettings() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : { ...DEFAULT_SETTINGS };
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function loadProjects() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_PROJECTS);
+        return saved ? JSON.parse(saved) : [...DEFAULT_PROJECTS];
+      } catch {
+        return [...DEFAULT_PROJECTS];
+      }
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+      } catch (e) {
+        console.warn("Could not persist settings:", e);
+      }
+    }
+
+    function saveProjects() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PROJECTS, JSON.stringify(projects));
+      } catch (e) {
+        console.warn("Storage quota exceeded for large files; kept in current session.", e);
+      }
+    }
+
+    function buildWhatsAppUrl(customMsg) {
+      const cleanNum = (settings.waNumber || "").replace(/\D/g, "");
+      const msg = (customMsg && customMsg.trim()) ? customMsg.trim() : settings.waMessage;
+      return `https://wa.me/${cleanNum}?text=${encodeURIComponent(msg || "")}`;
+    }
+
+    /* -------------------------------------------------------------------
+       4. RENDERING PAGE CONTENT & MASONRY GRID
+       ------------------------------------------------------------------- */
+    function renderSiteInfo() {
+      document.getElementById("site-what-i-do").textContent = settings.whatIDo;
+      document.getElementById("site-bio").textContent = settings.bio;
+      document.getElementById("site-clients").textContent = settings.clients;
+      const emailEl = document.getElementById("site-email");
+      emailEl.textContent = settings.email;
+      emailEl.href = `mailto:${settings.email}`;
+      document.getElementById("site-location").textContent = settings.location;
+
+      const waUrl = buildWhatsAppUrl();
+      document.getElementById("hero-wa-link").href = waUrl;
+      document.getElementById("footer-wa-link").href = waUrl;
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("masonry-grid");
+      grid.innerHTML = "";
+
+      // Sort: pinned projects first, keep user order otherwise
+      const sorted = [...projects].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+      const filtered = activeFilter === "All"
+        ? sorted
+        : sorted.filter((p) => p.category === activeFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="text-sm text-[#6E6E73]">No projects in this category yet.</p>`;
+        return;
+      }
+
+      filtered.forEach((proj) => {
+        const cover = proj.files[0];
+        if (!cover) return;
+
+        const isMulti = proj.files.length >= 2;
+        const article = document.createElement("article");
+        article.className = "masonry-item project-card";
+
+        const mediaHtml = cover.type === "video"
+          ? `<video class="media-content" src="${cover.src}" autoplay loop muted playsinline preload="metadata"></video>`
+          : `<img class="media-content" src="${cover.src}" alt="${escapeHtml(proj.title)}" loading="lazy" />`;
+
+        const briefHtml = proj.brief && proj.brief.trim()
+          ? `<p class="text-xs sm:text-sm text-[#6E6E73] mt-1 leading-relaxed">${escapeHtml(proj.brief)}</p>`
+          : "";
+
+        const viewBtnHtml = isMulti
+          ? `<button type="button" data-open-proj="${proj.id}" class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#1D1D1F] hover:text-[#6E6E73] cursor-pointer">
+               View project (${proj.files.length} files)
+               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+             </button>`
+          : "";
+
+        article.innerHTML = `
+          <div class="media-frame ${isMulti ? "cursor-pointer" : ""}" ${isMulti ? `data-open-proj="${proj.id}"` : ""}>
+            ${mediaHtml}
+            <div class="halftone-overlay" aria-hidden="true"></div>
+          </div>
+          <div class="pt-3 px-0.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-medium text-[#1D1D1F] leading-snug">${escapeHtml(proj.title)}</h3>
+              <span class="text-[10px] uppercase tracking-wider text-[#6E6E73] pt-1 shrink-0">${escapeHtml(proj.category)}</span>
+            </div>
+            ${briefHtml}
+            ${viewBtnHtml}
+          </div>
+        `;
+
+        grid.appendChild(article);
+      });
+
+      // Attach listeners for multi-file project modal
+      grid.querySelectorAll("[data-open-proj]").forEach((el) => {
+        el.addEventListener("click", () => openProjectModal(el.getAttribute("data-open-proj")));
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* -------------------------------------------------------------------
+       5. FILTER TABS
+       ------------------------------------------------------------------- */
+    document.querySelectorAll(".filter-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".filter-tab").forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? "filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#1D1D1F] text-white cursor-pointer"
+            : "filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] border border-black/10 hover:bg-[#E8E8ED] cursor-pointer";
+        });
+        renderGrid();
+      });
+    });
+
+    /* -------------------------------------------------------------------
+       6. FROSTED-GLASS PROJECT DETAIL MODAL
+       ------------------------------------------------------------------- */
+    const projectModal = document.getElementById("project-modal");
+    function openProjectModal(projId) {
+      const proj = projects.find((p) => p.id === projId);
+      if (!proj) return;
+
+      document.getElementById("modal-category-badge").textContent = proj.category;
+      document.getElementById("modal-title").textContent = proj.title;
+      const briefEl = document.getElementById("modal-brief");
+      briefEl.textContent = proj.brief || "";
+      briefEl.classList.toggle("hidden", !proj.brief);
+
+      document.getElementById("modal-wa-link").href = buildWhatsAppUrl(proj.waMessage);
+
+      const list = document.getElementById("modal-media-list");
+      list.innerHTML = "";
+      proj.files.forEach((file) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "rounded-2xl overflow-hidden bg-white border border-black/10 shadow-sm";
+        if (file.type === "video") {
+          wrapper.innerHTML = `<video src="${file.src}" controls playsinline class="w-full h-auto block"></video>`;
+        } else {
+          wrapper.innerHTML = `<img src="${file.src}" alt="${escapeHtml(file.name || proj.title)}" class="w-full h-auto block" />`;
+        }
+        list.appendChild(wrapper);
+      });
+
+      projectModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    document.getElementById("close-project-modal").addEventListener("click", () => {
+      projectModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    });
+
+    /* -------------------------------------------------------------------
+       7. ADMIN PANEL (Login, Upload, Pin/Reorder/Delete, Live Settings)
+       ------------------------------------------------------------------- */
+    const adminModal = document.getElementById("admin-modal");
+    document.getElementById("open-admin-btn").addEventListener("click", () => {
+      adminModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      if (isLoggedIn) {
+        renderAdminProjects();
+        populateSettingsForm();
+      }
+    });
+
+    document.getElementById("close-admin-btn").addEventListener("click", () => {
+      adminModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    });
+
+    document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("login-user").value.trim();
+      const pass = document.getElementById("login-pass").value.trim();
+      const err = document.getElementById("login-error");
+
+      if (user === "admin" && pass === "brian2026") {
+        isLoggedIn = true;
+        err.classList.add("hidden");
+        document.getElementById("admin-login-view").classList.add("hidden");
+        document.getElementById("admin-dashboard-view").classList.remove("hidden");
+        renderAdminProjects();
+        populateSettingsForm();
+      } else {
+        err.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("admin-logout-btn").addEventListener("click", () => {
+      isLoggedIn = false;
+      document.getElementById("admin-dashboard-view").classList.add("hidden");
+      document.getElementById("admin-login-view").classList.remove("hidden");
+    });
+
+    // Admin Tabs
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-admin-tab");
+        document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? "admin-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1D1D1F] shadow-sm cursor-pointer"
+            : "admin-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#6E6E73] cursor-pointer";
+        });
+        document.getElementById("admin-tab-projects").classList.toggle("hidden", target !== "projects");
+        document.getElementById("admin-tab-settings").classList.toggle("hidden", target !== "settings");
+      });
+    });
+
+    // Upload New Project
+    document.getElementById("new-project-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("proj-title").value.trim();
+      const category = document.getElementById("proj-category").value;
+      const brief = document.getElementById("proj-brief").value.trim();
+      const waMessage = document.getElementById("proj-wa").value.trim();
+      const fileInput = document.getElementById("proj-files");
+      const statusEl = document.getElementById("upload-status");
+
+      if (!fileInput.files.length) return;
+      statusEl.textContent = "Processing files...";
+      statusEl.classList.remove("hidden");
+
+      const uploadedFiles = [];
+      for (const file of fileInput.files) {
+        const isVideo = file.type.startsWith("video/");
+        const src = await readFileAsDataUrl(file);
+        uploadedFiles.push({
+          type: isVideo ? "video" : "image",
+          name: file.name,
+          src
+        });
+      }
+
+      projects.unshift({
+        id: "proj-" + Date.now(),
+        title,
+        category,
+        brief,
+        waMessage,
+        pinned: false,
+        files: uploadedFiles
+      });
+
+      saveProjects();
+      renderGrid();
+      renderAdminProjects();
+      e.target.reset();
+      statusEl.textContent = `Added "${title}" (${uploadedFiles.length} file${uploadedFiles.length > 1 ? "s" : ""}).`;
+    });
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderAdminProjects() {
+      const list = document.getElementById("admin-projects-list");
+      list.innerHTML = "";
+      projects.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "py-3.5 flex flex-wrap items-center justify-between gap-3";
+        row.innerHTML = `
+          <div>
+            <p class="text-sm font-medium text-[#1D1D1F]">
+              ${p.pinned ? "📌 " : ""}${escapeHtml(p.title)}
+            </p>
+            <p class="text-xs text-[#6E6E73]">${escapeHtml(p.category)} · ${p.files.length} file${p.files.length === 1 ? "" : "s"}</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button type="button" data-action="pin" data-idx="${idx}" class="px-2.5 py-1 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] cursor-pointer">
+              ${p.pinned ? "Unpin" : "Pin"}
+            </button>
+            <button type="button" data-action="up" data-idx="${idx}" class="px-2.5 py-1 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] cursor-pointer" ${idx === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" data-action="down" data-idx="${idx}" class="px-2.5 py-1 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] cursor-pointer" ${idx === projects.length - 1 ? "disabled" : ""}>↓</button>
+            <button type="button" data-action="delete" data-idx="${idx}" class="px-2.5 py-1 rounded-full bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer">Delete</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll("button[data-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const action = btn.getAttribute("data-action");
+          const i = Number(btn.getAttribute("data-idx"));
+          if (action === "pin") projects[i].pinned = !projects[i].pinned;
+          if (action === "up" && i > 0) [projects[i - 1], projects[i]] = [projects[i], projects[i - 1]];
+          if (action === "down" && i < projects.length - 1) [projects[i], projects[i + 1]] = [projects[i + 1], projects[i]];
+          if (action === "delete") projects.splice(i, 1);
+          saveProjects();
+          renderGrid();
+          renderAdminProjects();
+        });
+      });
+    }
+
+    // Settings Form & Live WhatsApp Preview
+    const setWaNum = document.getElementById("set-wa-number");
+    const setWaMsg = document.getElementById("set-wa-msg");
+
+    function updateWaPreview() {
+      const cleanNum = setWaNum.value.replace(/\D/g, "");
+      const msg = setWaMsg.value;
+      document.getElementById("wa-preview-text").textContent = `"${msg}"`;
+      document.getElementById("wa-preview-url").textContent = `https://wa.me/${cleanNum}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function populateSettingsForm() {
+      setWaNum.value = settings.waNumber;
+      setWaMsg.value = settings.waMessage;
+      document.getElementById("set-what-i-do").value = settings.whatIDo;
+      document.getElementById("set-bio").value = settings.bio;
+      document.getElementById("set-clients").value = settings.clients;
+      document.getElementById("set-email").value = settings.email;
+      document.getElementById("set-location").value = settings.location;
+      updateWaPreview();
+    }
+
+    setWaNum.addEventListener("input", updateWaPreview);
+    setWaMsg.addEventListener("input", updateWaPreview);
+
+    document.getElementById("settings-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      settings.waNumber = setWaNum.value.replace(/\D/g, "");
+      settings.waMessage = setWaMsg.value;
+      settings.whatIDo = document.getElementById("set-what-i-do").value.trim();
+      settings.bio = document.getElementById("set-bio").value.trim();
+      settings.clients = document.getElementById("set-clients").value.trim();
+      settings.email = document.getElementById("set-email").value.trim();
+      settings.location = document.getElementById("set-location").value.trim();
+
+      saveSettings();
+      renderSiteInfo();
+      const savedMsg = document.getElementById("settings-saved-msg");
+      savedMsg.classList.remove("hidden");
+      setTimeout(() => savedMsg.classList.add("hidden"), 2500);
+    });
+
+    /* -------------------------------------------------------------------
+       INITIAL RENDER
+       ------------------------------------------------------------------- */
+    renderSiteInfo();
+    renderGrid();
+  </script>
+</body>
+</html>
